@@ -47,9 +47,10 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        cyber: {
-          cyan: "hsl(var(--cyber-cyan))",
-          blue: "hsl(var(--cyber-blue))",
+        bappam: {
+          yellow: "hsl(var(--bappam-yellow))",
+          dark: "hsl(var(--bappam-dark))",
+          shadow: "hsl(var(--bappam-shadow))",
         },
       },
       borderRadius: {

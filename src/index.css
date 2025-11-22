@@ -8,53 +8,54 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
+    --background: 0 0% 6%;
+    --foreground: 0 0% 80%;
 
-    --card: 0 0% 7%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 13%;
+    --card-foreground: 0 0% 80%;
 
-    --popover: 0 0% 6%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 13%;
+    --popover-foreground: 0 0% 80%;
 
-    --primary: 195 100% 50%;
-    --primary-foreground: 0 0% 4%;
+    --primary: 60 100% 51%;
+    --primary-foreground: 0 0% 0%;
 
-    --secondary: 220 100% 50%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 80%;
 
-    --muted: 0 0% 12%;
+    --muted: 0 0% 20%;
     --muted-foreground: 0 0% 60%;
 
-    --accent: 195 100% 50%;
-    --accent-foreground: 0 0% 4%;
+    --accent: 60 100% 51%;
+    --accent-foreground: 0 0% 0%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 195 100% 50%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 60 100% 51%;
 
-    --radius: 0.75rem;
+    --radius: 2px;
 
-    /* Custom tokens */
-    --cyber-cyan: 195 100% 50%;
-    --cyber-blue: 220 100% 50%;
-    --deep-black: 0 0% 4%;
-    --card-black: 0 0% 7%;
-    --hover-glow: 195 100% 50%;
+    /* BAPPAM Theme tokens */
+    --bappam-yellow: 60 100% 51%;
+    --bappam-dark: 0 0% 6%;
+    --bappam-box-start: 0 0% 20%;
+    --bappam-box-mid: 0 0% 13%;
+    --bappam-box-end: 0 0% 0%;
+    --bappam-shadow: 0 0% 2%;
     
     /* Gradients */
-    --gradient-cyber: linear-gradient(135deg, hsl(195 100% 50% / 0.2), hsl(220 100% 50% / 0.2));
-    --gradient-hero: linear-gradient(180deg, hsl(0 0% 4%) 0%, hsl(0 0% 7%) 100%);
+    --gradient-box: linear-gradient(to right, hsl(0 0% 20%) 0%, hsl(0 0% 13%) 51%, hsl(0 0% 0%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 6%) 0%, hsl(0 0% 13%) 100%);
     
     /* Shadows */
-    --shadow-glow: 0 0 30px hsl(195 100% 50% / 0.3);
+    --shadow-glow: 0 0 8px hsl(0 0% 2%);
     --shadow-card: 0 4px 20px hsl(0 0% 0% / 0.5);
     
     /* Animations */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.25s ease-in-out;
   }
 }
 
@@ -65,7 +66,7 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Righteous', sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -73,10 +74,7 @@ All colors MUST be HSL.
   }
 
   .gradient-text {
-    background: linear-gradient(135deg, hsl(var(--cyber-cyan)), hsl(var(--cyber-blue)));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: hsl(var(--bappam-yellow));
   }
 
   .card-hover {

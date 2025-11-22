@@ -1,16 +1,11 @@
-import { useState, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { CheckCircle, Lock, Play } from "lucide-react";
+import { CheckCircle, Play } from "lucide-react";
 import { useParams, Link } from "react-router-dom";
 
 const LessonPlayer = () => {
   const { courseId, lessonId } = useParams();
-  const [showLoginModal, setShowLoginModal] = useState(false);
-  const [previewTimeLeft, setPreviewTimeLeft] = useState(60);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   // Mock lesson data
   const lesson = {
@@ -34,28 +29,11 @@ const LessonPlayer = () => {
       id: 2,
       title: "Reconnaissance",
       lessons: [
-        { id: 4, title: "Information Gathering", completed: false, locked: true },
-        { id: 5, title: "DNS Enumeration", completed: false, locked: true }
+        { id: 4, title: "Information Gathering", completed: false },
+        { id: 5, title: "DNS Enumeration", completed: false }
       ]
     }
   ];
-
-  // Preview timer countdown
-  useEffect(() => {
-    if (!isAuthenticated && previewTimeLeft > 0) {
-      const timer = setInterval(() => {
-        setPreviewTimeLeft((prev) => {
-          if (prev <= 1) {
-            setShowLoginModal(true);
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-
-      return () => clearInterval(timer);
-    }
-  }, [isAuthenticated, previewTimeLeft]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -74,15 +52,6 @@ const LessonPlayer = () => {
                   allowFullScreen
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 />
-                
-                {/* Preview Timer Overlay */}
-                {!isAuthenticated && previewTimeLeft > 0 && (
-                  <div className="absolute top-4 right-4 bg-black/80 px-4 py-2 rounded-lg">
-                    <p className="text-sm text-yellow-400">
-                      Preview ends in: {previewTimeLeft}s
-                    </p>
-                  </div>
-                )}
               </div>
 
               <div className="p-6">
@@ -130,16 +99,12 @@ const LessonPlayer = () => {
                             item.id.toString() === lessonId ? "bg-muted" : ""
                           }`}
                         >
-                          {item.locked ? (
-                            <Lock className="h-3 w-3 text-muted-foreground flex-shrink-0" />
-                          ) : item.completed ? (
+                          {item.completed ? (
                             <CheckCircle className="h-3 w-3 text-primary flex-shrink-0" />
                           ) : (
                             <Play className="h-3 w-3 text-muted-foreground flex-shrink-0" />
                           )}
-                          <span className={item.locked ? "text-muted-foreground" : ""}>
-                            {item.title}
-                          </span>
+                          <span>{item.title}</span>
                         </Link>
                       ))}
                     </div>
@@ -151,28 +116,9 @@ const LessonPlayer = () => {
         </div>
       </div>
 
-      {/* Login Modal */}
-      <Dialog open={showLoginModal} onOpenChange={setShowLoginModal}>
-        <DialogContent className="bg-card border-border">
-          <DialogHeader>
-            <DialogTitle className="text-2xl">Continue Watching</DialogTitle>
-            <DialogDescription>
-              Sign in or create an account to continue learning
-            </DialogDescription>
-          </DialogHeader>
-          
-          <div className="space-y-4 py-4">
-            <Link to="/auth">
-              <Button className="w-full bg-primary hover:bg-primary/90" size="lg">
-                Login / Sign Up
-              </Button>
-            </Link>
-            <p className="text-sm text-center text-muted-foreground">
-              Get unlimited access to all courses and features
-            </p>
-          </div>
-        </DialogContent>
-      </Dialog>
+      <footer className="text-center py-8 text-muted-foreground text-sm border-t border-border">
+        © 2025 ibomma.edu. All rights reserved.
+      </footer>
     </div>
   );
 };

@@ -5,12 +5,12 @@ import { Link } from "react-router-dom";
 
 export const Navbar = () => {
   return (
-    <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
+    <nav className="sticky top-0 z-50 bg-[linear-gradient(to_right,hsl(0_0%_20%)_0%,hsl(0_0%_13%)_51%,hsl(0_0%_0%)_100%)] border-b border-border shadow-[0_0_8px_hsl(0_0%_2%)]">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <div className="text-2xl font-bold gradient-text">ibomma.edu</div>
+            <div className="text-xl font-bold gradient-text tracking-wide">ibomma.edu</div>
           </Link>
 
           {/* Search Bar - Desktop */}
@@ -26,17 +26,17 @@ export const Navbar = () => {
           </div>
 
           {/* Nav Links */}
-          <div className="flex items-center gap-4">
-            <Link to="/courses" className="hidden md:block text-sm hover:text-primary transition-colors">
+          <div className="flex items-center gap-6">
+            <Link to="/courses" className="hidden md:block text-sm hover:text-bappam-yellow transition-colors tracking-wide">
               Courses
             </Link>
-            <Link to="/dashboard" className="hidden md:block text-sm hover:text-primary transition-colors">
-              Dashboard
+            <Link to="/certificate" className="hidden md:block text-sm hover:text-bappam-yellow transition-colors tracking-wide">
+              Certificate
             </Link>
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" className="hover:text-bappam-yellow">
               <User className="h-5 w-5" />
             </Button>
-            <Button variant="ghost" size="icon" className="md:hidden">
+            <Button variant="ghost" size="icon" className="md:hidden hover:text-bappam-yellow">
               <Menu className="h-5 w-5" />
             </Button>
           </div>
