@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Play, Clock, Users, Star, CheckCircle, Lock } from "lucide-react";
+import { Play, Clock, Users, Star, CheckCircle } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 
 const CourseDetail = () => {
@@ -31,18 +31,18 @@ const CourseDetail = () => {
         id: 2,
         title: "Reconnaissance & Footprinting",
         lessons: [
-          { id: 5, title: "Information Gathering Basics", duration: "20:10", isLocked: true },
-          { id: 6, title: "DNS Enumeration", duration: "22:30", isLocked: true },
-          { id: 7, title: "Network Scanning", duration: "28:45", isLocked: true }
+          { id: 5, title: "Information Gathering Basics", duration: "20:10", isLocked: false },
+          { id: 6, title: "DNS Enumeration", duration: "22:30", isLocked: false },
+          { id: 7, title: "Network Scanning", duration: "28:45", isLocked: false }
         ]
       },
       {
         id: 3,
         title: "Vulnerability Assessment",
         lessons: [
-          { id: 8, title: "Identifying Vulnerabilities", duration: "24:20", isLocked: true },
-          { id: 9, title: "Using Vulnerability Scanners", duration: "30:15", isLocked: true },
-          { id: 10, title: "Analyzing Results", duration: "19:40", isLocked: true }
+          { id: 8, title: "Identifying Vulnerabilities", duration: "24:20", isLocked: false },
+          { id: 9, title: "Using Vulnerability Scanners", duration: "30:15", isLocked: false },
+          { id: 10, title: "Analyzing Results", duration: "19:40", isLocked: false }
         ]
       }
     ],
@@ -91,7 +91,7 @@ const CourseDetail = () => {
             </div>
 
             <Link to={`/lesson/${id}/1`}>
-              <Button size="lg" className="bg-primary hover:bg-primary/90 gap-2">
+              <Button size="lg" className="bg-bappam-yellow text-black hover:bg-bappam-yellow/90 gap-2">
                 <Play className="h-5 w-5" />
                 Start Course
               </Button>
@@ -119,14 +119,8 @@ const CourseDetail = () => {
                           className="flex items-center justify-between p-3 rounded hover:bg-muted/50 transition-colors"
                         >
                           <div className="flex items-center gap-3">
-                            {lesson.isLocked ? (
-                              <Lock className="h-4 w-4 text-muted-foreground" />
-                            ) : (
-                              <Play className="h-4 w-4 text-primary" />
-                            )}
-                            <span className={lesson.isLocked ? "text-muted-foreground" : ""}>
-                              {lesson.title}
-                            </span>
+                            <Play className="h-4 w-4 text-primary" />
+                            <span>{lesson.title}</span>
                           </div>
                           <span className="text-sm text-muted-foreground">{lesson.duration}</span>
                         </div>
@@ -159,6 +153,10 @@ const CourseDetail = () => {
           </div>
         </div>
       </div>
+
+      <footer className="text-center py-8 text-muted-foreground text-sm border-t border-border mt-16">
+        © 2025 ibomma.edu. All rights reserved.
+      </footer>
     </div>
   );
 };
